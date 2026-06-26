@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cnc-cycle-time"
+version = "0.1.0"
+description = "Train a CNC machining cycle-time predictor from DXFs + a telemetry duration CSV."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mina Mikail" }]
+keywords = ["dxf", "cnc", "ezdxf", "machine-learning", "cycle-time", "estimation"]
+dependencies = ["ezdxf>=1.1", "scikit-learn>=1.2", "numpy>=1.23", "joblib>=1.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+cnc-cycle-time = "cycletime.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
